@@ -1,33 +1,30 @@
 import Image from "next/image";
 import heroImage from "@/../public/img/hero.jpg";
 
-/**
- * Before: a fixed two-column flex row that could not stack, a 3200 × 4800
- * photo dropped in with a bare <img>, and a "Only 3 spots left this week"
- * badge with a pulsing dot that was hard-coded and never changed.
- */
 export function Hero() {
   return (
-    <section className="gradient-hero">
+    <section className="bg-surface">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
         <div className="w-full lg:flex-1">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-balance">
             Your dog leaves happier than they arrived.
           </h1>
-          <p className="text-lg sm:text-xl text-gray-600 mb-8 leading-relaxed text-pretty">
+          <p className="text-lg sm:text-xl text-ink-soft mb-8 leading-relaxed text-pretty">
             Grooming, boarding and daycare on Willowmead Lane. Small salon, two
             groomers, no cages, and the same faces every visit.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
               href="#book"
-              className="gradient-btn text-white font-bold px-8 py-4 rounded-full text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+              className="reactive press bg-door hover:bg-door-hover text-white font-bold px-8 py-4 rounded-full text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
             >
               Book a visit
             </a>
+            {/* Was border-purple-200 on a near-white wash — about 1.4:1, so it
+                did not read as a control at all. */}
             <a
               href="#services"
-              className="border-2 border-purple-200 font-bold px-8 py-4 rounded-full text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+              className="reactive press border-2 border-door text-door hover:bg-door hover:text-white font-bold px-8 py-4 rounded-full text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
             >
               See services
             </a>

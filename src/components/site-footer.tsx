@@ -8,7 +8,7 @@ import { nav, site } from "@/content/site";
  */
 export function SiteFooter() {
   return (
-    <footer className="bg-[#241c3b] text-white py-12">
+    <footer className="bg-night text-canvas py-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
         <p className="flex items-center gap-2">
           <span aria-hidden="true" className="text-2xl">
@@ -23,7 +23,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="reactive rounded hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-canvas"
                 >
                   {item.label}
                 </a>
@@ -35,20 +35,20 @@ export function SiteFooter() {
         <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <a
             href={site.phoneHref}
-            className="underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="reactive underline underline-offset-4 rounded hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-canvas"
           >
             {site.phone}
           </a>
           <a
             href={`mailto:${site.email}`}
-            className="underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="reactive underline underline-offset-4 rounded hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-canvas"
           >
             {site.email}
           </a>
         </p>
       </div>
 
-      <p className="max-w-7xl mx-auto px-5 sm:px-8 mt-8 pt-6 border-t border-white/20 text-sm text-white/70">
+      <p className="max-w-7xl mx-auto px-5 sm:px-8 mt-8 pt-6 border-t border-canvas/30 text-sm text-canvas/80">
         Demo project — not a real business.
       </p>
     </footer>

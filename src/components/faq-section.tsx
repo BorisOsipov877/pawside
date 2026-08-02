@@ -4,15 +4,22 @@ import { useId, useState } from "react";
 import { faq } from "@/content/faq";
 
 /**
- * Before: each question was a <div onClick> — four controls the keyboard could
- * not reach, with no indication to a screen reader that they opened anything.
+ * The authored moment on this page. The answer unfurls rather than snapping
+ * into place — the one piece of motion that says something about a business
+ * whose offer is taking as long as the animal needs. The `hidden` attribute
+ * still does the semantic work; the transition rides on it via allow-discrete,
+ * so the disclosure logic is untouched.
  */
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number>(0);
   const uid = useId();
 
   return (
-    <section className="py-16 lg:py-20 bg-white" aria-label="Questions we get">
+    <section
+      id="faq"
+      className="py-16 lg:py-20 bg-canvas scroll-mt-20"
+      aria-label="Questions we get"
+    >
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10 lg:mb-12">
           Questions we get
@@ -23,7 +30,7 @@ export function FaqSection() {
             const panelId = `${uid}-panel-${i}`;
             const buttonId = `${uid}-button-${i}`;
             return (
-              <li key={item.q} className="border-b border-gray-200">
+              <li key={item.q} className="border-b border-rule/70">
                 <h3>
                   <button
                     type="button"
@@ -31,10 +38,13 @@ export function FaqSection() {
                     aria-expanded={open}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(open ? -1 : i)}
-                    className="w-full flex items-center justify-between gap-4 text-left py-5 font-bold text-lg rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+                    className="reactive w-full flex items-center justify-between gap-4 text-left py-5 font-bold text-lg rounded-lg hover:text-door focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
                   >
                     {item.q}
-                    <span aria-hidden="true" className="text-purple-500 shrink-0">
+                    <span
+                      aria-hidden="true"
+                      className="text-door shrink-0 text-2xl leading-none"
+                    >
                       {open ? "−" : "+"}
                     </span>
                   </button>
@@ -44,8 +54,9 @@ export function FaqSection() {
                   role="region"
                   aria-labelledby={buttonId}
                   hidden={!open}
+                  className="unfurl"
                 >
-                  <p className="text-gray-600 pb-5 leading-relaxed text-pretty">
+                  <p className="text-ink-soft pb-5 leading-relaxed text-pretty">
                     {item.a}
                   </p>
                 </div>

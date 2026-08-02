@@ -23,12 +23,12 @@ import {
  */
 
 const fieldClass =
-  "w-full border border-gray-300 rounded-xl px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 aria-[invalid=true]:border-red-600";
+  "reactive w-full bg-canvas border border-rule rounded-xl px-4 py-3 hover:border-door focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door aria-[invalid=true]:border-alarm aria-[invalid=true]:border-2";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-sm font-semibold text-red-700">
+    <p id={id} className="mt-1.5 text-sm font-semibold text-alarm">
       {message}
     </p>
   );
@@ -61,17 +61,17 @@ export function BookingForm() {
 
   if (state.status === "saved") {
     return (
-      <div className="bg-white rounded-3xl card-shadow p-8 sm:p-10">
+      <div className="bg-canvas rounded-3xl card-shadow p-8 sm:p-10">
         <div className="text-center py-6 sm:py-10" role="status">
           <p aria-hidden="true" className="text-5xl mb-4">
             🎉
           </p>
           <h3 className="text-2xl font-bold mb-2">Request received</h3>
-          <p className="text-gray-700 max-w-prose mx-auto">
+          <p className="text-ink max-w-prose mx-auto">
             It’s saved, and the salon can see it. We’ll text you a confirmation
             within the hour — a request isn’t a confirmed slot until we do.
           </p>
-          <p className="mt-5 text-gray-700">
+          <p className="mt-5 text-ink">
             Your reference is{" "}
             <strong className="font-extrabold tracking-wide">
               {state.reference}
@@ -79,7 +79,7 @@ export function BookingForm() {
             . Quote it if you ring us on{" "}
             <a
               href="tel:+441174960184"
-              className="font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+              className="reactive font-semibold text-door underline underline-offset-4 hover:text-door-deep rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
             >
               0117 496 0184
             </a>
@@ -91,11 +91,11 @@ export function BookingForm() {
   }
 
   return (
-    <div className="bg-white rounded-3xl card-shadow p-6 sm:p-10">
+    <div className="bg-canvas rounded-3xl card-shadow p-6 sm:p-10">
       {state.status === "failed" && (
         <div
           role="alert"
-          className="mb-6 rounded-xl border-2 border-red-600 bg-red-50 px-4 py-3 text-red-900"
+          className="mb-6 rounded-xl border-2 border-alarm bg-alarm/10 px-4 py-3 text-alarm"
         >
           <p className="font-bold">Your request was not saved.</p>
           <p>{state.message}</p>
@@ -105,7 +105,7 @@ export function BookingForm() {
       {state.status === "invalid" && (
         <div
           role="alert"
-          className="mb-6 rounded-xl border-2 border-red-600 bg-red-50 px-4 py-3 text-red-900"
+          className="mb-6 rounded-xl border-2 border-alarm bg-alarm/10 px-4 py-3 text-alarm"
         >
           <p className="font-bold">
             There{" "}
@@ -324,7 +324,7 @@ export function BookingForm() {
         <button
           type="submit"
           disabled={pending}
-          className="gradient-btn text-white font-bold text-lg py-4 rounded-full w-full mt-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 disabled:opacity-70"
+          className="reactive press bg-door hover:bg-door-hover text-white font-bold text-lg py-4 rounded-full w-full mt-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door disabled:opacity-70 disabled:hover:bg-door"
         >
           {pending ? "Sending…" : "Request this slot"}
         </button>

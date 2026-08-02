@@ -2,17 +2,15 @@ import Image from "next/image";
 import salonImage from "@/../public/img/salon.jpg";
 import { site } from "@/content/site";
 
-/** Before: a fixed 420px column beside a full-width image in a flex row that
- *  could not stack, and a phone number and email that were plain text. */
 export function Contact() {
   return (
-    <section id="contact" className="py-16 lg:py-20 bg-purple-50 scroll-mt-20">
+    <section id="contact" className="py-16 lg:py-20 bg-surface scroll-mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row gap-10 lg:gap-16">
         <div className="w-full lg:w-[420px] lg:shrink-0">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">
             Come and see us
           </h2>
-          <p className="text-gray-600 mb-6 leading-relaxed text-pretty">
+          <p className="text-ink-soft mb-6 leading-relaxed text-pretty">
             We’re the shopfront with the green door, two doors down from the
             bakery. Parking on the street after nine.
           </p>
@@ -24,7 +22,7 @@ export function Contact() {
             <p>
               <a
                 href={site.phoneHref}
-                className="underline rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+                className="reactive text-door underline underline-offset-4 hover:text-door-deep rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
               >
                 {site.phone}
               </a>
@@ -32,14 +30,14 @@ export function Contact() {
             <p>
               <a
                 href={`mailto:${site.email}`}
-                className="underline rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+                className="reactive text-door underline underline-offset-4 hover:text-door-deep rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
               >
                 {site.email}
               </a>
             </p>
           </address>
 
-          <table className="mt-8 w-full text-gray-700">
+          <table className="mt-8 w-full text-ink-soft">
             <caption className="sr-only">Opening hours</caption>
             <tbody>
               {site.hours.map((row) => (
@@ -47,7 +45,9 @@ export function Contact() {
                   <th scope="row" className="text-left font-normal py-1">
                     {row.days}
                   </th>
-                  <td className="text-right font-semibold py-1">{row.opens}</td>
+                  <td className="text-right font-semibold text-ink py-1">
+                    {row.opens}
+                  </td>
                 </tr>
               ))}
             </tbody>

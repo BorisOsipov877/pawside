@@ -1,16 +1,14 @@
 import Image from "next/image";
 import { services } from "@/content/services";
 
-/** Before: `grid-cols-3` with no breakpoint, so three cards stayed side by
- *  side down to 360px, and three bare <img> tags with no alt text. */
 export function ServicesSection() {
   return (
-    <section id="services" className="py-16 lg:py-20 bg-white scroll-mt-20">
+    <section id="services" className="py-16 lg:py-20 bg-canvas scroll-mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
           What we do
         </h2>
-        <p className="text-center text-gray-600 mb-12 lg:mb-14 text-lg text-pretty">
+        <p className="text-center text-ink-soft mb-12 lg:mb-14 text-lg text-pretty">
           Three things, done properly, by people who know your pet’s name.
         </p>
 
@@ -18,7 +16,7 @@ export function ServicesSection() {
           {services.map((service) => (
             <li
               key={service.id}
-              className="rounded-3xl overflow-hidden card-shadow bg-white"
+              className="lift rounded-3xl overflow-hidden card-shadow bg-surface"
             >
               <Image
                 src={service.image}
@@ -31,10 +29,12 @@ export function ServicesSection() {
                   {service.icon}
                 </div>
                 <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                <p className="text-gray-600 mb-5 leading-relaxed text-pretty">
+                <p className="text-ink-soft mb-5 leading-relaxed text-pretty">
                   {service.body}
                 </p>
-                <p className="font-extrabold text-xl">{service.price}</p>
+                <p className="font-extrabold text-xl text-door">
+                  {service.price}
+                </p>
               </div>
             </li>
           ))}

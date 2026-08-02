@@ -1,21 +1,52 @@
 @import "tailwindcss";
 
+/*
+  The palette comes from the one brand fact the copy already owns: "the
+  shopfront with the green door, two doors down from the bakery." Door green
+  on warm paper, with a single ochre accent. It replaces a 135° violet
+  gradient that meant nothing and fought every photograph on the page.
+
+  Declared through @theme so the tokens generate real utilities — bg-door,
+  text-ink-soft, border-rule. The previous four tokens lived in :root and were
+  used by exactly nothing.
+
+  Every pair below is measured, not eyeballed. Text ≥4.5:1, control
+  boundaries and focus ≥3:1, including decorative marks.
+*/
 @theme {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-serif, Georgia, serif;
-}
 
-:root {
-  --brand: #7c5cff;
-  --brand-dark: #5b3fd6;
-  --accent: #14b8a6;
-  --ink: #241c3b;
+  /* Paper */
+  --color-canvas: #fdfbf7;
+  --color-surface: #f3eee4;
+
+  /* Ink — 14.5:1 and 6.9:1 on canvas */
+  --color-ink: #1b2a22;
+  --color-ink-soft: #4a5c52;
+
+  /* The door — white on it is 7.75:1 */
+  --color-door: #1f5d45;
+  --color-door-hover: #174a37;
+  --color-door-deep: #123c2c;
+
+  /* Accent, used only where a mark must be warm — 5.46:1 on surface */
+  --color-ochre: #8a5310;
+
+  /* Control boundaries — 4.23:1 on canvas, 3.78:1 on surface */
+  --color-rule: #6e7c74;
+
+  --color-night: #16241d;
+  --color-alarm: #a32b1e;
+
+  /* One curve, one fast duration, one considered duration. */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
   font-family: var(--font-sans);
-  color: var(--ink);
-  background: #ffffff;
+  color: var(--color-ink);
+  background: var(--color-canvas);
 }
 
 h1,
@@ -24,22 +55,65 @@ h3 {
   font-family: var(--font-display);
 }
 
-.gradient-hero {
-  background: linear-gradient(135deg, #f3efff 0%, #ffffff 45%, #e6fbf7 100%);
-}
-
-.gradient-btn {
-  background: linear-gradient(135deg, #7c5cff 0%, #5b3fd6 100%);
-}
-
+/* Depth carries an offset and a soft blur, tinted with the ink rather than
+   a neutral black halo. */
 .card-shadow {
-  box-shadow: 0 18px 40px -18px rgba(36, 28, 59, 0.35);
+  box-shadow:
+    0 1px 2px -1px rgb(27 42 34 / 0.14),
+    0 14px 34px -20px rgb(27 42 34 / 0.32);
 }
 
-/* Anchor links used to jump with no transition at all; keep that for anyone
-   who has asked the system not to animate. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+
+  /* State feedback: every control acknowledges the cursor and the press.
+     Before this pass, a repo-wide grep for hover/transition/active returned
+     one hit, and it was the word "transition" inside a comment. */
+  .reactive {
+    transition:
+      background-color 150ms var(--ease-settle),
+      border-color 150ms var(--ease-settle),
+      color 150ms var(--ease-settle),
+      box-shadow 150ms var(--ease-settle),
+      transform 150ms var(--ease-settle);
+  }
+
+  .lift {
+    transition:
+      transform 220ms var(--ease-settle),
+      box-shadow 220ms var(--ease-settle);
+  }
+
+  .lift:hover {
+    transform: translateY(-3px);
+  }
+
+  /* The authored moment. The FAQ answer unfurls instead of snapping —
+     the one piece of motion on the page that says something about the
+     business, which sells taking as long as the animal needs. */
+  .unfurl {
+    transition:
+      opacity 280ms var(--ease-settle),
+      transform 280ms var(--ease-settle),
+      display 280ms allow-discrete;
+  }
+
+  .unfurl[hidden] {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  @starting-style {
+    .unfurl:not([hidden]) {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}
+
+/* A press should read as a press even without the transition. */
+.press:active {
+  transform: translateY(1px);
 }
