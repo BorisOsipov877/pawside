@@ -56,6 +56,7 @@ function Stars({
 }) {
   return (
     <p
+      role="img"
       className={`text-ochre mb-3 flex gap-1 ${align}`}
       aria-label={`${rating} out of 5`}
     >
