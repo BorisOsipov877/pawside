@@ -21,7 +21,7 @@ export default function Error({
   return (
     <section className="bg-surface">
       <div className="max-w-3xl mx-auto px-5 sm:px-8 py-24 text-center">
-        <h1 className="text-3xl sm:text-4xl font-bold mb-4">
+        <h1 className="text-2xl sm:text-3xl font-bold mb-4">
           Something went wrong at our end
         </h1>
         <p className="text-lg text-ink-soft mb-8 text-pretty">

@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { faq } from "@/content/faq";
+import { MinusIcon, PlusIcon } from "@/components/icons";
 
 /**
  * The authored moment on this page. The answer unfurls rather than snapping
@@ -17,11 +18,11 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-16 lg:py-20 bg-canvas scroll-mt-20"
+      className="py-14 lg:py-20 bg-canvas scroll-mt-20"
       aria-label="Questions we get"
     >
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10 lg:mb-12">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 lg:mb-10">
           Questions we get
         </h2>
         <ul>
@@ -41,12 +42,11 @@ export function FaqSection() {
                     className="reactive w-full flex items-center justify-between gap-4 text-left py-5 font-bold text-lg rounded-lg hover:text-door focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
                   >
                     {item.q}
-                    <span
-                      aria-hidden="true"
-                      className="text-door shrink-0 text-2xl leading-none"
-                    >
-                      {open ? "−" : "+"}
-                    </span>
+                    {open ? (
+                      <MinusIcon className="w-5 h-5 text-door shrink-0" />
+                    ) : (
+                      <PlusIcon className="w-5 h-5 text-door shrink-0" />
+                    )}
                   </button>
                 </h3>
                 <div
@@ -56,7 +56,7 @@ export function FaqSection() {
                   hidden={!open}
                   className="unfurl"
                 >
-                  <p className="text-ink-soft pb-5 leading-relaxed text-pretty">
+                  <p className="text-ink-soft pb-5 leading-relaxed text-pretty max-w-[68ch]">
                     {item.a}
                   </p>
                 </div>

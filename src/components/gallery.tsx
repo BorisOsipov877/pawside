@@ -11,21 +11,26 @@ const photos = [
   { src: reviewThree, alt: "A golden retriever puppy holding a toothbrush in its mouth" },
 ];
 
+/**
+ * Deliberately the quietest section on the page. It used to take 644px of a
+ * 390px screen — 1.6 full screens of decoration sitting directly in front of
+ * the ask — at exactly the same weight as the sections that persuade.
+ */
 export function Gallery() {
   return (
-    <section id="gallery" className="py-16 lg:py-20 bg-surface scroll-mt-20">
+    <section id="gallery" className="py-10 lg:py-14 bg-surface scroll-mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-14">
+        <h2 className="text-lg font-bold text-ink-soft text-center mb-6">
           Fresh out of the salon
         </h2>
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {photos.map((photo) => (
             <li key={photo.alt}>
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className="w-full h-52 sm:h-72 object-cover rounded-2xl"
+                className="w-full h-36 sm:h-52 object-cover rounded-2xl"
               />
             </li>
           ))}

@@ -4,25 +4,25 @@ import { site } from "@/content/site";
 
 export function Contact() {
   return (
-    <section id="contact" className="py-16 lg:py-20 bg-surface scroll-mt-20">
+    <section id="contact" className="py-14 lg:py-20 bg-surface scroll-mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row gap-10 lg:gap-16">
         <div className="w-full lg:w-[420px] lg:shrink-0">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-5">
             Come and see us
           </h2>
-          <p className="text-ink-soft mb-6 leading-relaxed text-pretty">
+          <p className="text-ink-soft mb-6 leading-relaxed text-pretty max-w-[48ch]">
             We’re the shopfront with the green door, two doors down from the
             bakery. Parking on the street after nine.
           </p>
 
-          <address className="not-italic space-y-3 font-semibold">
-            <p>
+          <address className="not-italic font-semibold">
+            <p className="mb-1">
               {site.address.street}, {site.address.city} {site.address.postcode}
             </p>
             <p>
               <a
                 href={site.phoneHref}
-                className="reactive text-door underline underline-offset-4 hover:text-door-deep rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
+                className="reactive inline-flex items-center min-h-11 text-door underline underline-offset-4 hover:text-door-deep rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
               >
                 {site.phone}
               </a>
@@ -30,7 +30,7 @@ export function Contact() {
             <p>
               <a
                 href={`mailto:${site.email}`}
-                className="reactive text-door underline underline-offset-4 hover:text-door-deep rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
+                className="reactive inline-flex items-center min-h-11 text-door underline underline-offset-4 hover:text-door-deep rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
               >
                 {site.email}
               </a>

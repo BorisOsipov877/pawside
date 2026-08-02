@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { nav, site } from "@/content/site";
+import { CloseIcon, MenuIcon, PawMark } from "@/components/icons";
 
 /**
  * The only part of the header that needs the browser is the narrow-screen
@@ -26,17 +27,15 @@ export function SiteHeader() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="reactive flex items-center gap-2 rounded-lg hover:text-door focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-door"
+          className="reactive flex items-center gap-2.5 py-1.5 rounded-lg text-ink hover:text-door focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-door"
         >
-          <span aria-hidden="true" className="text-3xl">
-            🐾
-          </span>
+          <PawMark className="w-7 h-7 text-door" />
           <span className="text-2xl font-extrabold tracking-tight">
             {site.name}
           </span>
         </a>
 
-        <nav aria-label="Main" className="flex items-center gap-6 lg:gap-8">
+        <nav aria-label="Main" className="flex items-center gap-5 lg:gap-8">
           <ul className="hidden md:flex items-center gap-6 lg:gap-8">
             {nav.map((item) => (
               <li key={item.href}>
@@ -62,9 +61,13 @@ export function SiteHeader() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls={menuId}
-            className="reactive md:hidden text-2xl leading-none px-3 py-2 -mr-1 rounded-lg hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
+            className="reactive md:hidden grid place-items-center w-11 h-11 -mr-2 rounded-lg hover:bg-surface hover:text-door focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
           >
-            <span aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
+            {menuOpen ? (
+              <CloseIcon className="w-6 h-6" />
+            ) : (
+              <MenuIcon className="w-6 h-6" />
+            )}
             <span className="sr-only">
               {menuOpen ? "Close menu" : "Open menu"}
             </span>
@@ -74,13 +77,13 @@ export function SiteHeader() {
 
       {menuOpen && (
         <div id={menuId} className="md:hidden border-t border-rule/70">
-          <ul className="px-5 sm:px-8 py-4 flex flex-col gap-1">
+          <ul className="px-5 sm:px-8 py-3 flex flex-col">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="reactive block py-2 font-semibold rounded-lg hover:text-door focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
+                  className="reactive flex items-center min-h-11 py-2 font-semibold rounded-lg hover:text-door focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-door"
                 >
                   {item.label}
                 </a>
