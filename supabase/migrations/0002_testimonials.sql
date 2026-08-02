@@ -32,6 +32,9 @@ create index testimonials_display_idx
 
 alter table public.testimonials enable row level security;
 
+grant select on table public.testimonials to anon;
+revoke insert, update, delete on table public.testimonials from anon;
+
 -- Published rows are public. Unpublished ones are invisible to the site, which
 -- gives the salon a draft state.
 create policy "anyone can read published testimonials"

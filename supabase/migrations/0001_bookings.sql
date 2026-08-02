@@ -43,6 +43,11 @@ create index bookings_created_at_idx on public.bookings (created_at desc);
 
 alter table public.bookings enable row level security;
 
+-- Supabase grants these by default; stated explicitly so the intent survives a
+-- change of default privileges.
+grant insert on table public.bookings to anon;
+revoke select, update, delete on table public.bookings from anon;
+
 -- Anyone may ask for an appointment.
 create policy "anon can request a booking"
   on public.bookings
