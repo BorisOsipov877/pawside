@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pawside — before and after</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* The site's own tokens. Nothing here is a new colour decision. */
+      :root {
+        --canvas: #fdfbf7;
+        --surface: #f3eee4;
+        --ink: #1b2a22;
+        --ink-soft: #4a5c52;
+        --door: #1f5d45;
+        --ochre: #8a5310;
+        --rule: #6e7c74;
+        --night: #16241d;
+        --was: #8a4b3c;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+        background: var(--canvas);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        width: 1600px;
+        background: var(--canvas);
+        padding: 72px 80px 64px;
+      }
+
+      /* ---- masthead ---- */
+      .masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 40px;
+        padding-bottom: 36px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      h1 {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 60px;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        max-width: 20ch;
+      }
+
+      .standfirst {
+        margin-top: 16px;
+        font-size: 22px;
+        line-height: 1.45;
+        color: var(--ink-soft);
+        max-width: 46ch;
+      }
+
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        padding-top: 6px;
+      }
+      .wordmark svg { width: 40px; height: 40px; color: var(--door); }
+      .wordmark span {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 34px;
+        letter-spacing: -0.01em;
+      }
+
+      /* ---- lighthouse rows ---- */
+      .section-label {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--door);
+        margin: 44px 0 22px;
+      }
+
+      .rows { display: flex; flex-direction: column; gap: 4px; }
+
+      .row {
+        display: grid;
+        grid-template-columns: 260px 92px 1fr 118px;
+        align-items: center;
+        gap: 28px;
+        padding: 16px 0;
+      }
+      .row + .row { border-top: 1px solid rgb(110 124 116 / 0.28); }
+
+      .cat { font-size: 24px; font-weight: 700; }
+
+      .was {
+        font-family: "Fraunces", serif;
+        font-size: 34px;
+        font-weight: 600;
+        color: var(--was);
+        text-align: right;
+      }
+
+      /* The track: a 0-100 scale, with the old score marked and the gain
+         drawn from it to the new one. */
+      .track {
+        position: relative;
+        height: 14px;
+        border-radius: 999px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .track .old {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--was);
+        opacity: 0.55;
+        border-radius: 999px;
+      }
+      .track .gain {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: var(--door);
+        border-radius: 999px;
+      }
+
+      .now {
+        font-family: "Fraunces", serif;
+        font-size: 46px;
+        font-weight: 700;
+        color: var(--door);
+        letter-spacing: -0.02em;
+      }
+      .now small {
+        font-family: "Nunito", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        margin-left: 8px;
+      }
+      .flat { color: var(--ink-soft); }
+
+      /* A score that was already perfect is not a "before" state — showing it
+         in the old-value colour would read as a loss. */
+      .track .held {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--door);
+        opacity: 0.45;
+        border-radius: 999px;
+      }
+
+      /* ---- the band that actually matters ---- */
+      .band {
+        margin-top: 52px;
+        background: var(--night);
+        color: var(--canvas);
+        border-radius: 26px;
+        padding: 42px 52px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 48px;
+      }
+      .band .metric + .metric {
+        border-left: 1px solid rgb(253 251 247 / 0.28);
+        padding-left: 48px;
+      }
+      .pair {
+        font-family: "Fraunces", serif;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        white-space: nowrap;
+      }
+      .pair .from {
+        font-size: 30px;
+        font-weight: 600;
+        color: #e0a596;
+        text-decoration: line-through;
+        text-decoration-thickness: 2px;
+        text-decoration-color: rgb(224 165 150 / 0.6);
+      }
+      .pair .arrow { font-family: "Nunito", sans-serif; font-size: 24px; color: rgb(253 251 247 / 0.7); }
+      .metric .what {
+        margin-top: 12px;
+        font-size: 18px;
+        line-height: 1.4;
+        color: rgb(253 251 247 / 0.86);
+      }
+
+      /* ---- footer ---- */
+      .foot {
+        margin-top: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        font-size: 18px;
+        color: var(--ink-soft);
+      }
+      .links { display: flex; gap: 32px; }
+      .links b { color: var(--door); font-weight: 800; }
+      .demo {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ochre);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="masthead">
+        <div>
+          <h1>The same salon site, measured twice.</h1>
+          <p class="standfirst">
+            A weekend of AI-builder output, audited cold and rebuilt. Lighthouse,
+            mobile, run against both deployed versions.
+          </p>
+        </div>
+        <div class="wordmark">
+          <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+            <ellipse cx="32" cy="41" rx="13" ry="10.5" />
+            <ellipse cx="17.5" cy="27" rx="6" ry="7.5" />
+            <ellipse cx="27" cy="19" rx="6" ry="8" />
+            <ellipse cx="39" cy="19" rx="6" ry="8" />
+            <ellipse cx="47.5" cy="27" rx="6" ry="7.5" />
+          </svg>
+          <span>Pawside</span>
+        </div>
+      </div>
+
+      <p class="section-label">Lighthouse · mobile</p>
+
+      <div class="rows">
+        <div class="row">
+          <span class="cat">Performance</span>
+          <span class="was">56</span>
+          <span class="track">
+            <span class="old" style="width: 56%"></span>
+            <span class="gain" style="left: 56%; width: 35%"></span>
+          </span>
+          <span class="now">91<small>+35</small></span>
+        </div>
+
+        <div class="row">
+          <span class="cat">Accessibility</span>
+          <span class="was">75</span>
+          <span class="track">
+            <span class="old" style="width: 75%"></span>
+            <span class="gain" style="left: 75%; width: 25%"></span>
+          </span>
+          <span class="now">100<small>+25</small></span>
+        </div>
+
+        <div class="row">
+          <span class="cat">Best practices</span>
+          <span class="was flat">100</span>
+          <span class="track">
+            <span class="held" style="width: 100%"></span>
+          </span>
+          <span class="now flat">100<small>held</small></span>
+        </div>
+
+        <div class="row">
+          <span class="cat">SEO</span>
+          <span class="was">91</span>
+          <span class="track">
+            <span class="old" style="width: 91%"></span>
+            <span class="gain" style="left: 91%; width: 9%"></span>
+          </span>
+          <span class="now">100<small>+9</small></span>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="metric">
+          <p class="pair">
+            <span class="from">28.9s</span><span class="arrow">→</span>3.4s
+          </p>
+          <p class="what">
+            Largest Contentful Paint — how long a phone waited for the main
+            photograph
+          </p>
+        </div>
+        <div class="metric">
+          <p class="pair">
+            <span class="from">10.3 MB</span><span class="arrow">→</span>525 KB
+          </p>
+          <p class="what">
+            Page weight, after real image optimisation replaced full-resolution
+            camera files
+          </p>
+        </div>
+        <div class="metric">
+          <p class="pair">
+            <span class="from">1101px</span><span class="arrow">→</span>390px
+          </p>
+          <p class="what">
+            Document width on a 390px phone — the old layout spilled 711px off
+            the right edge
+          </p>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="links">
+          <span><b>Before</b> pawside-before.vercel.app</span>
+          <span><b>After</b> pawside-after.vercel.app</span>
+        </div>
+        <span class="demo">Demo project — not a real business.</span>
+      </div>
+    </div>
+  </body>
+</html>
